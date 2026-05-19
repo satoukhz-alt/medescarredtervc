@@ -73,16 +73,17 @@ export default function PatientPage() {
               }
             );
 
-        console.log(data);
-        console.log(error);
-
         if (!error && data) {
 
-          imageUrl =
+          const {
+            data: publicData
+          } =
             supabase.storage
               .from("patients")
-              .getPublicUrl(fileName)
-              .data.publicUrl;
+              .getPublicUrl(fileName);
+
+          imageUrl =
+            publicData.publicUrl;
 
         }
 
@@ -199,8 +200,6 @@ Tracking: ${tracking}`
               rounded-2xl
               font-bold
               shadow-lg
-              transition-all
-              duration-300
 
               ${
                 language === "fr"
@@ -224,8 +223,6 @@ Tracking: ${tracking}`
               rounded-2xl
               font-bold
               shadow-lg
-              transition-all
-              duration-300
 
               ${
                 language === "ar"
@@ -294,11 +291,8 @@ Tracking: ${tracking}`
             shadow-2xl
             p-8
             space-y-6
-            text-black
           "
         >
-
-          {/* NOM */}
 
           <input
             type="text"
@@ -322,12 +316,9 @@ Tracking: ${tracking}`
               rounded-3xl
               px-6
               py-4
-              bg-white
               text-black
             "
           />
-
-          {/* PRENOM */}
 
           <input
             type="text"
@@ -352,12 +343,9 @@ Tracking: ${tracking}`
               rounded-3xl
               px-6
               py-4
-              bg-white
               text-black
             "
           />
-
-          {/* DATE */}
 
           <input
             type="date"
@@ -379,12 +367,9 @@ Tracking: ${tracking}`
               rounded-3xl
               px-6
               py-4
-              bg-white
               text-black
             "
           />
-
-          {/* PHONE */}
 
           <input
             type="text"
@@ -409,12 +394,9 @@ Tracking: ${tracking}`
               rounded-3xl
               px-6
               py-4
-              bg-white
               text-black
             "
           />
-
-          {/* RESIDENCE */}
 
           <input
             type="text"
@@ -439,12 +421,9 @@ Tracking: ${tracking}`
               rounded-3xl
               px-6
               py-4
-              bg-white
               text-black
             "
           />
-
-          {/* DESCRIPTION */}
 
           <textarea
             required
@@ -472,7 +451,6 @@ Tracking: ${tracking}`
               px-6
               py-4
               resize-none
-              bg-white
               text-black
             "
           />
@@ -485,7 +463,6 @@ Tracking: ${tracking}`
               block
               mb-3
               font-bold
-              text-black
             ">
 
               {
@@ -511,14 +488,12 @@ Tracking: ${tracking}`
                 border-cyan-300
                 rounded-3xl
                 p-5
-                bg-white
-                text-black
               "
             />
 
           </div>
 
-          {/* BUTTON */}
+          {/* SUBMIT */}
 
           <button
             type="submit"
@@ -535,9 +510,6 @@ Tracking: ${tracking}`
               text-xl
               font-black
               shadow-2xl
-              hover:scale-[1.02]
-              transition-all
-              duration-300
             "
           >
 
@@ -558,6 +530,39 @@ Tracking: ${tracking}`
           </button>
 
         </form>
+
+        {/* TRACK BUTTON */}
+
+        <a
+          href="/track"
+          className="
+            mt-6
+            w-full
+            flex
+            items-center
+            justify-center
+            bg-gradient-to-r
+            from-cyan-500
+            to-blue-600
+            text-white
+            py-5
+            rounded-3xl
+            text-xl
+            font-black
+            shadow-2xl
+            hover:scale-[1.02]
+            transition-all
+            duration-300
+          "
+        >
+
+          {
+            language === "fr"
+              ? "Suivi du patient"
+              : "متابعة المريض"
+          }
+
+        </a>
 
       </div>
 
